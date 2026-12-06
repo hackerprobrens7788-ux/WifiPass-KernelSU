@@ -1,0 +1,50 @@
+
+name: Build WiFiPass APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'WifiPass-master.zip'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-33" "build-tools;33.0.2" "platform-tools"
+
+      - name: Setup Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Extract project
+        run: unzip -q WifiPass-master.zip
+
+      - name: Build APK
+        working-directory: WifiPass-master
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: WiFiPass-APK
+          path: WifiPass-master/app/build/outputs/apk/debug/*.apk
