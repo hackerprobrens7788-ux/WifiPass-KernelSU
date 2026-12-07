@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'WifiPass-master.zip'
+      - 'WifiPass-master-new.zip'
       - '.github/workflows/build.yml'
 
 jobs:
@@ -40,7 +40,7 @@ jobs:
           java-version: '8'
 
       - name: Extract project
-        run: unzip -o WifiPass-master.zip -d .
+        run: unzip -o WifiPass-master-new.zip -d .
 
       - name: Build APK
         working-directory: WifiPass-master
