@@ -38,7 +38,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '8'
-
       - name: Extract project
         run: unzip -o WifiPass-master-new.zip -d .
 
