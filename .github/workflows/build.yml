@@ -43,7 +43,7 @@ jobs:
         run: unzip -o WifiPass-master-new.zip -d .
 
       - name: Build APK
-        working-directory: WifiPass-master
+        working-directory: WifiPass-master/WifiPass-master
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
@@ -52,4 +52,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: WiFiPass-APK
-          path: WifiPass-master/app/build/outputs/apk/debug/*.apk
+          path: WifiPass-master/WifiPass-master/app/build/outputs/apk/debug/*.apk
