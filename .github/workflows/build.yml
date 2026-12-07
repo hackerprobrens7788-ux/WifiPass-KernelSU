@@ -38,6 +38,7 @@ jobs:
         run: |
           chmod +x gradlew
           python3 -c 'import pathlib; [p.write_text(p.read_text().replace("koin-androidx-viewmodel:2.1.3", "koin-androidx-viewmodel:2.1.6")) for p in pathlib.Path(".").rglob("*.gradle*")]'
+          
           ./gradlew --no-daemon assembleDebug
 
       - name: Upload APK
