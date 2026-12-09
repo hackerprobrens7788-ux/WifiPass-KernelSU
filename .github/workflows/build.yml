@@ -34,7 +34,7 @@ jobs:
       - name: Extract project
         run: unzip -o WifiPass-master-new.zip -d WifiPass-master
 
-           - name: Build APK
+      - name: Build APK
         run: |
           GRADLEW=$(find WifiPass-master -type f -name gradlew -print -quit)
           if [ -z "$GRADLEW" ]; then
