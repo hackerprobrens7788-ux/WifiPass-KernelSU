@@ -1,3 +1,4 @@
+
 name: Build WiFiPass APK
 
 on:
@@ -44,4 +45,3 @@ jobs:
         with:
           name: WiFiPass-APK
           path: WifiPass-master/WifiPass-master/app/build/outputs/apk/debug/*.apk
-
